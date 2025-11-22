@@ -1,0 +1,20 @@
+const express = require('express');
+const router = express.Router();
+const {
+  createUser,
+  getUsers,
+  updateUser,
+  deleteUser
+} = require('../controllers/userController');
+const express = require("express");
+const { registerOrLogin } = require("../controllers/userController");
+
+router.post("/auth", registerOrLogin);
+
+module.exports = router;
+router.get('/', getUsers);
+router.post('/', createUser);
+router.put('/:id', updateUser);
+router.delete('/:id', deleteUser);
+
+module.exports = router;
